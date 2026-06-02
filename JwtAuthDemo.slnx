@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/JwtAuthDemo.Api/JwtAuthDemo.Api.csproj" />
+    <Project Path="src/JwtAuthDemo.Application/JwtAuthDemo.Application.csproj" />
+    <Project Path="src/JwtAuthDemo.Domain/JwtAuthDemo.Domain.csproj" />
+    <Project Path="src/JwtAuthDemo.Infrastructure/JwtAuthDemo.Infrastructure.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,33 @@
+@host = http://localhost:5049
+
+### Public - no token
+GET {{host}}/api/public
+
+### Register a brand new user (stored in SQL Server)
+# @name register
+POST {{host}}/api/register
+Content-Type: application/json
+
+{
+  "username": "alice",
+  "password": "alice123",
+  "role": "User"
+}
+
+### Secure with the freshly registered user's token
+GET {{host}}/api/secure
+Authorization: Bearer {{register.response.body.accessToken}}
+
+### Login as seeded admin
+# @name login
+POST {{host}}/api/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+### Admin-only endpoint with admin token
+GET {{host}}/api/admin
+Authorization: Bearer {{login.response.body.accessToken}}
